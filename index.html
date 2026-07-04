@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelBuddy – AI-Powered Travel Concierge</title>
+  <meta name="description" content="TravelBuddy is your AI-powered travel concierge. Plan personalized trips, track AI agents, explore destinations, and manage your travel budget all in one place." />
+  <meta name="keywords" content="travel planner, AI travel, concierge, itinerary, trip planner, hotels, flights" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-logo" onclick="App.navigate('home')" style="cursor:pointer">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" fill="url(#logoGrad)" opacity="0.15"/>
+      <path d="M6 22L18 8L30 22" stroke="url(#logoGrad2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 8L18 28" stroke="url(#logoGrad2)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="18" cy="28" r="2.5" fill="#00C853"/>
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#1A73E8"/><stop offset="1" stop-color="#00C853"/></linearGradient>
+        <linearGradient id="logoGrad2" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#42A5F5"/><stop offset="1" stop-color="#00C853"/></linearGradient>
+      </defs>
+    </svg>
+    TravelBuddy
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link active" data-page="home">🏠 Home</a></li>
+    <li><a href="#" class="nav-link" data-page="planner">✈️ Plan a Trip</a></li>
+    <li><a href="#" class="nav-link" data-page="itineraries">📋 My Trips</a></li>
+    <li><a href="#" class="nav-link" data-page="concierge">🤖 Concierge Agents</a></li>
+    <li><a href="#" class="nav-link" data-page="explore">🌍 Explore</a></li>
+    <li><a href="#" class="nav-link" data-page="budget">💰 Budget</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <button class="notif-btn" id="notif-btn" onclick="App.showToast('You have 3 new agent updates!','info')" title="Notifications">
+      🔔
+      <span class="notif-badge">3</span>
+    </button>
+    <button class="btn-nav" data-navigate="planner">+ New Trip</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGE: HOME
+     ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero Section -->
+  <section class="home-hero">
+
+    <!-- Top Bar -->
+    <div class="hero-top">
+      <div class="hero-tagline-top">✨ AI-Powered Travel Planning</div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">50K+</div>
+          <div class="hero-stat-label">Trips Planned</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">120+</div>
+          <div class="hero-stat-label">Destinations</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4.9★</div>
+          <div class="hero-stat-label">App Rating</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">24/7</div>
+          <div class="hero-stat-label">AI Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Panel Layout -->
+    <div class="hero-panels">
+
+      <!-- ─── LEFT PANEL: Tourist with Smartphone ─────────────── -->
+      <div class="hero-left">
+        <div class="hero-left-text">
+          <h1>Your Smart <span>Travel</span> Companion</h1>
+          <p>AI-powered planning, real-time concierge agents, and personalized itineraries — all in one place.</p>
+          <div class="hero-cta-group">
+            <button class="btn-primary" data-navigate="planner">🗺️ Plan My Trip</button>
+            <button class="btn-outline" data-navigate="explore">🔍 Explore</button>
+          </div>
+        </div>
+        <img
+          src="images/hero_tourist.png"
+          alt="Tourist with smartphone map"
+          class="hero-tourist-img"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
+        <div style="display:none;width:100%;max-width:300px;height:340px;border-radius:var(--radius-xl);background:rgba(255,255,255,0.08);align-items:center;justify-content:center;font-size:6rem;border:1px solid rgba(26,115,232,0.2);">🧳</div>
+      </div>
+
+      <!-- ─── CENTER PANEL: AI Chatbot + Map ─────────────────── -->
+      <div class="hero-center">
+        <div class="hero-center-title">AI Concierge Live</div>
+
+        <!-- Pulsing AI Bot -->
+        <div class="ai-bot-icon">
+          <div class="bot-ring">
+            <span style="font-size:2rem;">🤖</span>
+          </div>
+          <div class="bot-label">ARIA – Travel AI</div>
+        </div>
+
+        <!-- AI Map Widget -->
+        <div class="ai-map-widget">
+          <svg class="map-grid" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid Lines -->
+            <defs>
+              <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(26,115,232,0.15)" stroke-width="0.5"/>
+              </pattern>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="320" height="200" fill="url(#gridPattern)"/>
+
+            <!-- Continents (simplified shapes) -->
+            <ellipse cx="90" cy="80" rx="55" ry="30" fill="rgba(0,200,83,0.12)" stroke="rgba(0,200,83,0.25)" stroke-width="1"/>
+            <ellipse cx="200" cy="90" rx="70" ry="40" fill="rgba(26,115,232,0.1)" stroke="rgba(26,115,232,0.2)" stroke-width="1"/>
+            <ellipse cx="80" cy="140" rx="40" ry="28" fill="rgba(0,200,83,0.08)" stroke="rgba(0,200,83,0.18)" stroke-width="1"/>
+            <ellipse cx="260" cy="130" rx="35" ry="25" fill="rgba(255,193,7,0.08)" stroke="rgba(255,193,7,0.2)" stroke-width="1"/>
+
+            <!-- Route Lines -->
+            <path d="M 90 75 Q 150 40 200 85" stroke="rgba(26,115,232,0.5)" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>
+            <path d="M 200 85 Q 245 60 260 120" stroke="rgba(0,200,83,0.5)" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>
+            <path d="M 90 75 Q 60 120 80 135" stroke="rgba(255,193,7,0.5)" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>
+
+            <!-- Location Pins (animated) -->
+            <g filter="url(#glow)">
+              <!-- Paris -->
+              <circle cx="200" cy="85" r="6" fill="#1A73E8" opacity="0.9">
+                <animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.9;0.5;0.9" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="200" cy="85" r="3" fill="white"/>
+
+              <!-- New York -->
+              <circle cx="90" cy="75" r="5" fill="#00C853" opacity="0.9">
+                <animate attributeName="r" values="5;8;5" dur="2.5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="90" cy="75" r="2.5" fill="white"/>
+
+              <!-- Tokyo -->
+              <circle cx="260" cy="120" r="5" fill="#FFD54F" opacity="0.9">
+                <animate attributeName="r" values="5;8;5" dur="1.8s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="260" cy="120" r="2.5" fill="white"/>
+
+              <!-- Bali -->
+              <circle cx="80" cy="135" r="4" fill="#F44336" opacity="0.9">
+                <animate attributeName="r" values="4;7;4" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="80" cy="135" r="2" fill="white"/>
+            </g>
+
+            <!-- Labels -->
+            <text x="205" y="80" font-size="8" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif">Paris 🗼</text>
+            <text x="68" y="70" font-size="8" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif">NYC 🗽</text>
+            <text x="246" y="115" font-size="8" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif">Tokyo</text>
+            <text x="63" y="152" font-size="8" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif">Bali 🌺</text>
+          </svg>
+
+          <!-- Chat Preview -->
+          <div class="ai-chat-preview">
+            <div class="chat-bubble user">
+              <div class="chat-avatar user-avatar">👤</div>
+              <div class="chat-text">Plan a 7-day Paris trip for 2 people</div>
+            </div>
+            <div class="chat-bubble ai">
+              <div class="chat-avatar ai-avatar">🤖</div>
+              <div class="chat-text">I've designed your perfect Paris escape! Hotels, Eiffel Tower, Seine cruise and more — all ready! 🗼</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connections Label -->
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:rgba(255,255,255,0.4);">
+          <div style="width:20px;height:1px;background:rgba(255,255,255,0.2)"></div>
+          Connected to 6 AI Agents
+          <div style="width:20px;height:1px;background:rgba(255,255,255,0.2)"></div>
+        </div>
+      </div>
+
+      <!-- ─── RIGHT PANEL: Landmark / Restaurant / Hotel Cards ── -->
+      <div class="hero-right">
+        <div class="right-panel-title">🌟 Top Picks Today</div>
+
+        <!-- Famous Landmark Card -->
+        <div class="info-card" onclick="App.navigate('explore')">
+          <img
+            src="images/eiffel_tower.png"
+            alt="Famous Landmark"
+            class="info-card-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+          />
+          <div class="info-card-img-placeholder" style="display:none;background:linear-gradient(135deg,#1565C0,#0D47A1)">🗼</div>
+          <div class="info-card-body">
+            <div>
+              <div class="info-card-name">Eiffel Tower</div>
+              <div class="info-card-sub">Paris, France</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <div class="availability-badge available">✅ Available</div>
+          </div>
+        </div>
+
+        <!-- Restaurant Card -->
+        <div class="info-card" onclick="App.navigate('explore')">
+          <img
+            src="images/le_cinq.png"
+            alt="Gourmet Dish"
+            class="info-card-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+          />
+          <div class="info-card-img-placeholder" style="display:none;background:linear-gradient(135deg,#2E7D32,#00C853)">🍽️</div>
+          <div class="info-card-body">
+            <div>
+              <div class="info-card-name">Le Cinq Restaurant</div>
+              <div class="info-card-sub">⭐⭐⭐ Michelin</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <div class="availability-badge available">✅ Open</div>
+          </div>
+        </div>
+
+        <!-- Hotel Card -->
+        <div class="info-card" onclick="App.navigate('explore')">
+          <img
+            src="images/grand_hotel.png"
+            alt="Luxury Hotel"
+            class="info-card-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+          />
+          <div class="info-card-img-placeholder" style="display:none;background:linear-gradient(135deg,#0A1628,#1A73E8)">🏨</div>
+          <div class="info-card-body">
+            <div>
+              <div class="info-card-name">Grand Hôtel du Palais</div>
+              <div class="info-card-sub">$289/night · 5★</div>
+              <div class="stars">★★★★☆</div>
+            </div>
+            <div class="availability-badge unavailable">❌ Full</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tagline -->
+    <div class="hero-bottom">
+      <div class="hero-tagline-bottom">
+        <span>AI Powered</span> Travel Concierge — Always On, Always Planning
+      </div>
+      <div class="hero-scroll-hint">↓</div>
+    </div>
+  </section>
+
+  <!-- Quick Search Bar -->
+  <div class="quick-search" style="margin-bottom:16px;">
+    <div class="search-field">
+      <label for="qs-destination">🌍 Destination</label>
+      <input type="text" id="qs-destination" placeholder="Paris, Tokyo, Bali..." />
+    </div>
+    <div class="search-field">
+      <label for="qs-checkin">📅 Check-in</label>
+      <input type="date" id="qs-checkin" />
+    </div>
+    <div class="search-field">
+      <label for="qs-travelers">👥 Travelers</label>
+      <select id="qs-travelers">
+        <option>1 Adult</option>
+        <option>2 Adults</option>
+        <option>2 Adults, 1 Child</option>
+        <option>Group (4+)</option>
+      </select>
+    </div>
+    <button class="btn-search" id="btn-quick-search">
+      <span>🔍</span> Search Trips
+    </button>
+  </div>
+
+  <!-- Feature Cards -->
+  <section class="features-section">
+    <div class="section-header">
+      <div class="section-label">Everything You Need</div>
+      <h2 class="section-title">Plan Smarter. Travel Better.</h2>
+      <p class="section-sub">Six powerful tools to make every journey unforgettable — powered by AI.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-navigate="planner" tabindex="0" role="button" id="feat-planner">
+        <div class="feature-icon">✈️</div>
+        <div class="feature-title">AI Trip Planner</div>
+        <div class="feature-desc">Describe your dream trip and get a personalized itinerary in seconds</div>
+      </div>
+      <div class="feature-card" data-navigate="concierge" tabindex="0" role="button" id="feat-concierge">
+        <div class="feature-icon green">🤖</div>
+        <div class="feature-title">Concierge Agents</div>
+        <div class="feature-desc">6 specialized AI agents working 24/7 on hotels, flights, food & more</div>
+      </div>
+      <div class="feature-card" data-navigate="explore" tabindex="0" role="button" id="feat-explore">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-title">Explore World</div>
+        <div class="feature-desc">Discover top destinations, landmarks, restaurants and hotels globally</div>
+      </div>
+      <div class="feature-card" data-navigate="budget" tabindex="0" role="button" id="feat-budget">
+        <div class="feature-icon green">💰</div>
+        <div class="feature-title">Budget Tracker</div>
+        <div class="feature-desc">Real-time expense tracking, currency conversion and budget alerts</div>
+      </div>
+      <div class="feature-card" data-navigate="itineraries" tabindex="0" role="button" id="feat-itineraries">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">My Itineraries</div>
+        <div class="feature-desc">All your trips in one place — upcoming, active, and past adventures</div>
+      </div>
+      <div class="feature-card" tabindex="0" role="button" id="feat-weather" onclick="App.showToast('🌤️ Weather: Paris 28°C, Sunny with light clouds!','info',4000)">
+        <div class="feature-icon green">🌤️</div>
+        <div class="feature-title">Live Weather</div>
+        <div class="feature-desc">Real-time weather for all your destinations with 7-day forecasts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Destinations Strip -->
+  <section style="padding: 0 48px 64px;">
+    <div class="section-header" style="margin-bottom:28px;">
+      <div class="section-label">🔥 Trending Now</div>
+      <h2 class="section-title">Hot Destinations This Season</h2>
+    </div>
+    <div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;">
+      <!-- Destination Pills -->
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#1565C0,#1A73E8);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🗼</div>
+        <div style="font-weight:700;font-size:0.9rem;">Paris</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $420</div>
+      </div>
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#00695C,#00C853);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🌺</div>
+        <div style="font-weight:700;font-size:0.9rem;">Bali</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $680</div>
+      </div>
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#C62828,#E53935);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🗾</div>
+        <div style="font-weight:700;font-size:0.9rem;">Tokyo</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $780</div>
+      </div>
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#4527A0,#7B1FA2);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🏛️</div>
+        <div style="font-weight:700;font-size:0.9rem;">Rome</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $380</div>
+      </div>
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#0277BD,#01579B);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🌊</div>
+        <div style="font-weight:700;font-size:0.9rem;">Maldives</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $1,200</div>
+      </div>
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#E65100,#F57C00);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🐪</div>
+        <div style="font-weight:700;font-size:0.9rem;">Dubai</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $540</div>
+      </div>
+      <div onclick="App.navigate('explore')" style="flex-shrink:0;background:linear-gradient(135deg,#1B5E20,#2E7D32);border-radius:var(--radius-xl);padding:20px 28px;cursor:pointer;min-width:160px;text-align:center;transition:var(--transition-spring);color:white;" onmouseover="this.style.transform='translateY(-6px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <div style="font-size:2.5rem;margin-bottom:8px;">🦁</div>
+        <div style="font-weight:700;font-size:0.9rem;">Safari Kenya</div>
+        <div style="font-size:0.72rem;opacity:0.7;margin-top:2px;">from $2,100</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     PAGE: PLAN A TRIP
+     ============================================================ -->
+<div class="page" id="page-planner">
+  <div class="planner-page">
+    <div class="planner-layout">
+
+      <!-- Header -->
+      <div class="planner-header">
+        <div>
+          <h2>✈️ Plan a New Trip</h2>
+          <p style="color:var(--grey-400);font-size:0.9rem;margin-top:4px;">Fill in your preferences and let AI build your perfect itinerary</p>
+        </div>
+        <button class="btn-primary" onclick="Planner.generateItinerary()">⚡ Quick Generate</button>
+      </div>
+
+      <!-- Left: Trip Form + Itinerary Preview -->
+      <div>
+        <div class="trip-form-card">
+          <div class="form-section-title">🌍 Trip Details</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="trip-destination">Destination</label>
+              <input type="text" id="trip-destination" placeholder="e.g. Paris, Tokyo, Bali" />
+            </div>
+            <div class="form-group">
+              <label for="trip-origin">Departing From</label>
+              <input type="text" id="trip-origin" placeholder="e.g. New York, London" />
+            </div>
+            <div class="form-group">
+              <label for="trip-checkin">Check-in Date</label>
+              <input type="date" id="trip-checkin" />
+            </div>
+            <div class="form-group">
+              <label for="trip-checkout">Check-out Date</label>
+              <input type="date" id="trip-checkout" />
+            </div>
+            <div class="form-group">
+              <label for="trip-days">Trip Duration (days)</label>
+              <input type="number" id="trip-days" value="7" min="1" max="30" />
+            </div>
+            <div class="form-group">
+              <label for="trip-travelers">Number of Travelers</label>
+              <select id="trip-travelers">
+                <option>1 – Solo</option>
+                <option selected>2 – Couple</option>
+                <option>3–4 – Family</option>
+                <option>5+ – Group</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="trip-budget">Budget Level</label>
+              <select id="trip-budget">
+                <option value="budget">💚 Budget (under $1,000)</option>
+                <option value="moderate" selected>💛 Moderate ($1k–$3k)</option>
+                <option value="luxury">💎 Luxury ($3k–$8k)</option>
+                <option value="ultra">👑 Ultra-Luxury ($8k+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="trip-accommodation">Accommodation Type</label>
+              <select id="trip-accommodation">
+                <option>🏨 Hotel (4-5 star)</option>
+                <option>🏩 Boutique Hotel</option>
+                <option>🏡 Airbnb / Villa</option>
+                <option>🏕️ Hostel + Mix</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="trip-notes">Special Requests / Notes</label>
+              <textarea id="trip-notes" placeholder="e.g. We love art, food, and hidden gems. Prefer vegetarian food options. Anniversary trip!"></textarea>
+            </div>
+          </div>
+
+          <div class="form-section-title">🎯 Travel Style Preferences</div>
+          <div class="pref-chips" id="pref-chips">
+            <div class="pref-chip selected">🏛️ Cultural</div>
+            <div class="pref-chip selected">🍽️ Foodie</div>
+            <div class="pref-chip">🏖️ Beach</div>
+            <div class="pref-chip">🏔️ Adventure</div>
+            <div class="pref-chip">🛍️ Shopping</div>
+            <div class="pref-chip">🎭 Nightlife</div>
+            <div class="pref-chip">🌿 Nature</div>
+            <div class="pref-chip">📸 Photography</div>
+            <div class="pref-chip">💆 Wellness & Spa</div>
+            <div class="pref-chip">🎵 Music & Arts</div>
+            <div class="pref-chip">⚽ Sports</div>
+            <div class="pref-chip">👨‍👩‍👧 Family-Friendly</div>
+          </div>
+
+          <button class="btn-generate" id="btn-generate-itinerary">
+            <span>✨</span> Generate AI Itinerary
+          </button>
+        </div>
+
+        <!-- Itinerary Preview -->
+        <div class="itinerary-preview" id="itinerary-preview" style="min-height:80px;display:flex;align-items:center;justify-content:center;color:var(--grey-400);font-size:0.9rem;">
+          <span>🗺️ Your AI-generated itinerary will appear here</span>
+        </div>
+      </div>
+
+      <!-- Right: AI Chat -->
+      <div>
+        <div class="ai-chat-card">
+          <div class="chat-header">
+            <div class="chat-header-avatar">🤖</div>
+            <div class="chat-header-info">
+              <h3>ARIA – AI Travel Concierge</h3>
+              <div class="chat-status">
+                <div class="status-dot"></div>
+                Online · Ready to help
+              </div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg ai">
+              <div class="msg-avatar">🤖</div>
+              <div>
+                <div class="msg-bubble">👋 Hi! I'm ARIA, your AI travel concierge. Tell me your dream destination and I'll plan the perfect trip for you! Where would you like to go?</div>
+                <div class="msg-time">Now</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Suggestions -->
+          <div style="padding:12px 16px;border-top:1px solid var(--grey-200);background:var(--off-white);">
+            <div style="font-size:0.72rem;color:var(--grey-400);margin-bottom:8px;font-weight:600;">QUICK PROMPTS</div>
+            <div id="chat-suggestions" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+
+          <div class="chat-input-area">
+            <input class="chat-input" id="chat-input" placeholder="Ask about destinations, hotels, flights..." />
+            <button class="btn-send" id="btn-send-chat" title="Send message">➤</button>
+          </div>
+        </div>
+
+        <!-- Weather Widget -->
+        <div class="weather-widget" style="margin-top:20px;">
+          <div class="weather-city">📍 Paris, France</div>
+          <div style="display:flex;align-items:flex-end;gap:12px;">
+            <div class="weather-temp">28°</div>
+            <div>
+              <div style="font-size:2rem;">☀️</div>
+              <div class="weather-desc">Sunny & Clear</div>
+            </div>
+          </div>
+          <div class="weather-row">
+            <div class="weather-item">💧 42% humidity</div>
+            <div class="weather-item">💨 12 km/h wind</div>
+            <div class="weather-item">🌅 6:02 AM sunrise</div>
+          </div>
+          <div class="weather-forecast">
+            <div class="forecast-day"><div class="forecast-day-name">Mon</div><div class="forecast-icon">☀️</div><div class="forecast-temp">29°</div></div>
+            <div class="forecast-day"><div class="forecast-day-name">Tue</div><div class="forecast-icon">⛅</div><div class="forecast-temp">24°</div></div>
+            <div class="forecast-day"><div class="forecast-day-name">Wed</div><div class="forecast-icon">🌧️</div><div class="forecast-temp">19°</div></div>
+            <div class="forecast-day"><div class="forecast-day-name">Thu</div><div class="forecast-icon">⛅</div><div class="forecast-temp">22°</div></div>
+            <div class="forecast-day"><div class="forecast-day-name">Fri</div><div class="forecast-icon">☀️</div><div class="forecast-temp">27°</div></div>
+            <div class="forecast-day"><div class="forecast-day-name">Sat</div><div class="forecast-icon">☀️</div><div class="forecast-temp">30°</div></div>
+            <div class="forecast-day"><div class="forecast-day-name">Sun</div><div class="forecast-icon">🌤️</div><div class="forecast-temp">26°</div></div>
+          </div>
+        </div>
+
+        <!-- Currency Converter -->
+        <div class="currency-widget" style="margin-top:20px;">
+          <div class="currency-title">💱 Currency Converter</div>
+          <div class="currency-row">
+            <input class="currency-input" type="number" id="curr-amount" value="100" placeholder="Amount" oninput="convertCurrency()" />
+            <select class="currency-select" id="curr-from" onchange="convertCurrency()">
+              <option value="USD">🇺🇸 USD</option>
+              <option value="GBP">🇬🇧 GBP</option>
+              <option value="INR">🇮🇳 INR</option>
+              <option value="AED">🇦🇪 AED</option>
+            </select>
+            <span style="font-size:1.2rem;color:var(--grey-400);">→</span>
+            <select class="currency-select" id="curr-to" onchange="convertCurrency()">
+              <option value="EUR">🇪🇺 EUR</option>
+              <option value="JPY">🇯🇵 JPY</option>
+              <option value="THB">🇹🇭 THB</option>
+              <option value="USD">🇺🇸 USD</option>
+            </select>
+          </div>
+          <div class="currency-result">
+            <div class="currency-result-num" id="curr-result">€ 92.50</div>
+            <div class="currency-result-label">Estimated exchange rate · Updated today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: MY ITINERARIES
+     ============================================================ -->
+<div class="page" id="page-itineraries">
+  <div class="itineraries-page">
+    <div class="itineraries-header">
+      <div>
+        <h2>📋 My Trips</h2>
+        <p style="color:var(--grey-400);font-size:0.9rem;margin-top:4px;">All your planned adventures in one place</p>
+      </div>
+      <button class="btn-primary" data-navigate="planner" onclick="App.navigate('planner')">+ Plan New Trip</button>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active">All Trips</button>
+      <button class="filter-tab">🟢 Active</button>
+      <button class="filter-tab">🔵 Upcoming</button>
+      <button class="filter-tab">✅ Completed</button>
+    </div>
+
+    <div class="itineraries-grid">
+
+      <!-- Trip Card 1 -->
+      <div class="itin-card" onclick="App.showToast('Opening Paris itinerary details...','info')">
+        <div class="itin-card-img-placeholder" style="background:linear-gradient(135deg,#1565C0,#1A73E8);">🗼</div>
+        <div class="itin-card-body">
+          <div class="itin-card-status upcoming">🔵 Upcoming</div>
+          <div class="itin-card-title">Paris Romance Getaway</div>
+          <div class="itin-card-dest">📍 Paris, France</div>
+          <div class="itin-card-meta">
+            <span>📅 Aug 15 – 22, 2026</span>
+            <span>👥 2 Adults</span>
+            <span>🌙 7 nights</span>
+          </div>
+        </div>
+        <div class="itin-card-footer">
+          <div class="itin-budget">$3,240</div>
+          <button class="btn-itin">View Details</button>
+        </div>
+      </div>
+
+      <!-- Trip Card 2 -->
+      <div class="itin-card" onclick="App.showToast('Opening Tokyo itinerary details...','info')">
+        <div class="itin-card-img-placeholder" style="background:linear-gradient(135deg,#C62828,#E53935);">🗾</div>
+        <div class="itin-card-body">
+          <div class="itin-card-status active">🟢 Active Now</div>
+          <div class="itin-card-title">Tokyo Explorer 2026</div>
+          <div class="itin-card-dest">📍 Tokyo, Japan</div>
+          <div class="itin-card-meta">
+            <span>📅 Jun 18 – 25, 2026</span>
+            <span>👤 Solo</span>
+            <span>🌙 7 nights</span>
+          </div>
+        </div>
+        <div class="itin-card-footer">
+          <div class="itin-budget">$2,180</div>
+          <button class="btn-itin">View Details</button>
+        </div>
+      </div>
+
+      <!-- Trip Card 3 -->
+      <div class="itin-card" onclick="App.showToast('Opening Bali itinerary details...','info')">
+        <div class="itin-card-img-placeholder" style="background:linear-gradient(135deg,#2E7D32,#00C853);">🌺</div>
+        <div class="itin-card-body">
+          <div class="itin-card-status completed">✅ Completed</div>
+          <div class="itin-card-title">Bali Bliss & Wellness</div>
+          <div class="itin-card-dest">📍 Bali, Indonesia</div>
+          <div class="itin-card-meta">
+            <span>📅 Apr 10 – 19, 2026</span>
+            <span>👥 2 Adults</span>
+            <span>🌙 9 nights</span>
+          </div>
+        </div>
+        <div class="itin-card-footer">
+          <div class="itin-budget">$2,650</div>
+          <button class="btn-itin">View Summary</button>
+        </div>
+      </div>
+
+      <!-- Trip Card 4 -->
+      <div class="itin-card" onclick="App.showToast('Opening Rome itinerary details...','info')">
+        <div class="itin-card-img-placeholder" style="background:linear-gradient(135deg,#4527A0,#7B1FA2);">🏛️</div>
+        <div class="itin-card-body">
+          <div class="itin-card-status upcoming">🔵 Upcoming</div>
+          <div class="itin-card-title">Rome & Amalfi Coast</div>
+          <div class="itin-card-dest">📍 Rome, Italy</div>
+          <div class="itin-card-meta">
+            <span>📅 Sep 3 – 12, 2026</span>
+            <span>👥 4 Family</span>
+            <span>🌙 9 nights</span>
+          </div>
+        </div>
+        <div class="itin-card-footer">
+          <div class="itin-budget">$6,800</div>
+          <button class="btn-itin">View Details</button>
+        </div>
+      </div>
+
+      <!-- Trip Card 5 -->
+      <div class="itin-card" onclick="App.showToast('Opening Maldives itinerary details...','info')">
+        <div class="itin-card-img-placeholder" style="background:linear-gradient(135deg,#0277BD,#01579B);">🌊</div>
+        <div class="itin-card-body">
+          <div class="itin-card-status upcoming">🔵 Upcoming</div>
+          <div class="itin-card-title">Maldives Overwater Escape</div>
+          <div class="itin-card-dest">📍 Maldives</div>
+          <div class="itin-card-meta">
+            <span>📅 Dec 24–31, 2026</span>
+            <span>👥 2 Adults</span>
+            <span>🌙 7 nights</span>
+          </div>
+        </div>
+        <div class="itin-card-footer">
+          <div class="itin-budget">$8,400</div>
+          <button class="btn-itin">View Details</button>
+        </div>
+      </div>
+
+      <!-- Trip Card 6 -->
+      <div class="itin-card" onclick="App.showToast('Opening New York itinerary details...','info')">
+        <div class="itin-card-img-placeholder" style="background:linear-gradient(135deg,#37474F,#546E7A);">🗽</div>
+        <div class="itin-card-body">
+          <div class="itin-card-status completed">✅ Completed</div>
+          <div class="itin-card-title">NYC Winter Wonderland</div>
+          <div class="itin-card-dest">📍 New York, USA</div>
+          <div class="itin-card-meta">
+            <span>📅 Dec 20–27, 2025</span>
+            <span>👥 2 Adults</span>
+            <span>🌙 7 nights</span>
+          </div>
+        </div>
+        <div class="itin-card-footer">
+          <div class="itin-budget">$4,120</div>
+          <button class="btn-itin">View Summary</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Packing List -->
+    <div style="margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="packing-widget">
+        <div class="packing-title">
+          🎒 Packing List — Paris Trip
+          <span class="packing-progress-text" id="packing-progress">5/12 packed</span>
+        </div>
+        <div class="packing-category">
+          <div class="packing-cat-label">Essentials</div>
+          <div class="packing-item checked" onclick="togglePacking(this)">
+            <div class="packing-check checked">✓</div>
+            <span class="packing-item-label">Passport & Visa Documents</span>
+          </div>
+          <div class="packing-item checked" onclick="togglePacking(this)">
+            <div class="packing-check checked">✓</div>
+            <span class="packing-item-label">Travel Insurance Policy</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">Universal Power Adapter</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">Emergency Cash (€200)</span>
+          </div>
+        </div>
+        <div class="packing-category">
+          <div class="packing-cat-label">Clothing</div>
+          <div class="packing-item checked" onclick="togglePacking(this)">
+            <div class="packing-check checked">✓</div>
+            <span class="packing-item-label">5× Casual Outfits</span>
+          </div>
+          <div class="packing-item checked" onclick="togglePacking(this)">
+            <div class="packing-check checked">✓</div>
+            <span class="packing-item-label">1× Formal Dinner Outfit</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">Comfortable Walking Shoes</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">Light Rain Jacket</span>
+          </div>
+        </div>
+        <div class="packing-category">
+          <div class="packing-cat-label">Health & Hygiene</div>
+          <div class="packing-item checked" onclick="togglePacking(this)">
+            <div class="packing-check checked">✓</div>
+            <span class="packing-item-label">Prescription Medications</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">Sunscreen SPF 50+</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">First Aid Mini Kit</span>
+          </div>
+          <div class="packing-item" onclick="togglePacking(this)">
+            <div class="packing-check"></div>
+            <span class="packing-item-label">Hand Sanitizer & Masks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Contacts Card -->
+      <div style="background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-sm);">
+        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--grey-800);margin-bottom:20px;display:flex;align-items:center;gap:8px;">🛡️ Emergency Contacts – Paris</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(244,67,54,0.06);border-radius:var(--radius-md);border:1px solid rgba(244,67,54,0.15);">
+            <span style="font-size:1.5rem;">🚨</span>
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--grey-800)">Emergency Services</div>
+              <div style="font-size:1rem;font-weight:800;color:var(--red-500)">112</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(26,115,232,0.06);border-radius:var(--radius-md);border:1px solid rgba(26,115,232,0.15);">
+            <span style="font-size:1.5rem;">👮</span>
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--grey-800)">Police (Police Nationale)</div>
+              <div style="font-size:1rem;font-weight:800;color:var(--blue-600)">17</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(0,200,83,0.06);border-radius:var(--radius-md);border:1px solid rgba(0,200,83,0.15);">
+            <span style="font-size:1.5rem;">🏥</span>
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--grey-800)">Medical Emergency (SAMU)</div>
+              <div style="font-size:1rem;font-weight:800;color:var(--green-600)">15</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,193,7,0.06);border-radius:var(--radius-md);border:1px solid rgba(255,193,7,0.2);">
+            <span style="font-size:1.5rem;">🏛️</span>
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--grey-800)">US Embassy Paris</div>
+              <div style="font-size:0.9rem;font-weight:700;color:var(--gold-500)">+33 1 43 12 22 22</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(26,115,232,0.06);border-radius:var(--radius-md);">
+            <span style="font-size:1.5rem;">🏦</span>
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:var(--grey-800)">Card Block Hotline</div>
+              <div style="font-size:0.9rem;font-weight:700;color:var(--blue-500)">+1 800 627 8372</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: CONCIERGE AGENTS
+     ============================================================ -->
+<div class="page" id="page-concierge">
+  <div class="concierge-page">
+    <div class="concierge-header">
+      <div>
+        <h2>🤖 Concierge Agents</h2>
+        <p style="color:var(--grey-400);font-size:0.9rem;margin-top:4px;">Track your AI agents working 24/7 on your Paris trip</p>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <button class="btn-outline" style="color:var(--grey-600);border-color:var(--grey-200);background:var(--white);" onclick="App.showToast('Refreshing all agent data...','info')">↺ Refresh All</button>
+        <button class="btn-primary" id="btn-deploy-agent">+ Deploy Agent</button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="agent-stats">
+      <div class="stat-card">
+        <div class="stat-icon blue">🤖</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-total">6</div>
+          <div class="stat-label">Total Agents</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">⚡</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-active">4</div>
+          <div class="stat-label">Active Now</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon gold">⏸️</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-idle">1</div>
+          <div class="stat-label">Idle</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-completed">1</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agents Grid -->
+    <div class="agents-grid" id="agents-grid"></div>
+
+    <!-- Activity Feed -->
+    <div class="activity-feed">
+      <div class="feed-title">
+        📡 Live Activity Feed
+        <span style="font-size:0.72rem;font-weight:400;color:var(--grey-400);margin-left:8px;">Auto-updating every 6 seconds</span>
+      </div>
+      <div id="activity-feed"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: EXPLORE
+     ============================================================ -->
+<div class="page" id="page-explore">
+  <div class="explore-page">
+    <div class="explore-header">
+      <h2>🌍 Explore the World</h2>
+      <p>Discover top destinations, restaurants, hotels, and experiences curated by AI</p>
+    </div>
+
+    <div class="explore-filters">
+      <button class="explore-filter active">🌟 All</button>
+      <button class="explore-filter">🏛️ Landmarks</button>
+      <button class="explore-filter">🍽️ Restaurants</button>
+      <button class="explore-filter">🏨 Hotels</button>
+      <button class="explore-filter">🏖️ Beaches</button>
+      <button class="explore-filter">🌿 Nature</button>
+      <button class="explore-filter">🎭 Culture</button>
+      <button class="explore-filter">🛍️ Shopping</button>
+    </div>
+
+    <div class="explore-grid">
+
+      <!-- Eiffel Tower -->
+      <div class="explore-card" data-category="landmark" onclick="App.showToast('Adding Eiffel Tower to your wishlist! 🗼','success')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#1565C0,#1A73E8);position:relative;">
+          🗼
+          <div class="explore-card-badge trending" style="position:absolute">🔥 Trending</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Eiffel Tower</div>
+          <div class="explore-card-loc">📍 Paris, France · Landmark</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★★</div><span class="rating-num">4.9</span></div>
+            <div class="price-tag">From $28</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Book Now</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Colosseum -->
+      <div class="explore-card" data-category="landmark" onclick="App.showToast('Opening Colosseum details...','info')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#4527A0,#7B1FA2);position:relative;">
+          🏛️
+          <div class="explore-card-badge popular" style="position:absolute">⭐ Popular</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">The Colosseum</div>
+          <div class="explore-card-loc">📍 Rome, Italy · Landmark</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★★</div><span class="rating-num">4.8</span></div>
+            <div class="price-tag">From $18</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Book Now</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Michelin Restaurant -->
+      <div class="explore-card" data-category="restaurant" onclick="App.showToast('Table for 2 at Le Cinq requested! 🍽️','success')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#2E7D32,#00C853);position:relative;">
+          🍽️
+          <div class="explore-card-badge new" style="position:absolute">✨ New</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Le Cinq Restaurant</div>
+          <div class="explore-card-loc">📍 Paris, France · ⭐⭐⭐ Michelin</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★★</div><span class="rating-num">4.95</span></div>
+            <div class="price-tag">$$$</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Reserve</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Luxury Hotel -->
+      <div class="explore-card" data-category="hotel" onclick="App.showToast('Checking hotel availability...','info')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#0A1628,#1A73E8);position:relative;">
+          🏨
+          <div class="explore-card-badge popular" style="position:absolute">⭐ Popular</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Grand Hôtel du Palais</div>
+          <div class="explore-card-loc">📍 Paris, France · 5-Star Hotel</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★☆</div><span class="rating-num">4.7</span></div>
+            <div class="price-tag">$289/night</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Book</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Taj Mahal -->
+      <div class="explore-card" data-category="landmark" onclick="App.showToast('Taj Mahal added to wishlist! 🕌','success')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#E65100,#F57C00);position:relative;">
+          🕌
+          <div class="explore-card-badge trending" style="position:absolute">🔥 Trending</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Taj Mahal</div>
+          <div class="explore-card-loc">📍 Agra, India · UNESCO Site</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★★</div><span class="rating-num">4.95</span></div>
+            <div class="price-tag">From $15</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Book Tour</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Ubud Rice Terraces -->
+      <div class="explore-card" data-category="nature" onclick="App.showToast('Opening Ubud experience...','info')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#1B5E20,#2E7D32);position:relative;">
+          🌾
+          <div class="explore-card-badge new" style="position:absolute">✨ New</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Tegalalang Rice Terraces</div>
+          <div class="explore-card-loc">📍 Ubud, Bali · Nature</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★★</div><span class="rating-num">4.8</span></div>
+            <div class="price-tag">Free</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Get Directions</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Shibuya -->
+      <div class="explore-card" data-category="landmark" onclick="App.showToast('Shibuya Crossing tour booked! 🚶','success')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#C62828,#E53935);position:relative;">
+          🚦
+          <div class="explore-card-badge popular" style="position:absolute">⭐ Popular</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Shibuya Crossing</div>
+          <div class="explore-card-loc">📍 Tokyo, Japan · Landmark</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★☆</div><span class="rating-num">4.6</span></div>
+            <div class="price-tag">Free</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Book Guide</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+      <!-- Maldives Resort -->
+      <div class="explore-card" data-category="hotel" onclick="App.showToast('Requesting Maldives resort info...','info')">
+        <div class="explore-card-img-placeholder" style="background:linear-gradient(135deg,#0277BD,#01579B);position:relative;">
+          🏝️
+          <div class="explore-card-badge trending" style="position:absolute">🔥 Trending</div>
+        </div>
+        <div class="explore-card-body">
+          <div class="explore-card-name">Overwater Bungalow Resort</div>
+          <div class="explore-card-loc">📍 Maldives · Luxury Resort</div>
+          <div class="explore-card-meta">
+            <div class="rating-row"><div class="stars-small">★★★★★</div><span class="rating-num">4.95</span></div>
+            <div class="price-tag">$850/night</div>
+          </div>
+        </div>
+        <div class="explore-card-footer">
+          <button class="btn-explore primary">Book Now</button>
+          <button class="btn-explore outline">Save ♡</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: BUDGET TRACKER
+     ============================================================ -->
+<div class="page" id="page-budget">
+  <div class="budget-page">
+    <div class="budget-layout">
+      <div class="budget-header">
+        <div>
+          <h2>💰 Budget Tracker</h2>
+          <p style="color:var(--grey-400);font-size:0.9rem;margin-top:4px;">Track every penny of your Paris trip</p>
+        </div>
+        <button class="btn-primary" onclick="App.showToast('Opening expense tracker...','info')">+ Add Expense</button>
+      </div>
+
+      <!-- Left Column -->
+      <div>
+        <!-- Overview Card -->
+        <div class="budget-overview">
+          <div class="budget-total">Trip Budget — Paris 2026</div>
+          <div class="budget-amount">$3,240</div>
+          <div class="budget-sub">$2,340 spent · $900 remaining (28% left)</div>
+          <div class="budget-bars">
+            <div class="budget-bar-item">
+              <span class="budget-bar-label">✈️ Flights</span>
+              <div class="budget-bar-track"><div class="budget-bar-fill" style="width:100%;background:linear-gradient(90deg,#42A5F5,#1A73E8)"></div></div>
+              <span class="budget-bar-amount">$840</span>
+            </div>
+            <div class="budget-bar-item">
+              <span class="budget-bar-label">🏨 Hotels</span>
+              <div class="budget-bar-track"><div class="budget-bar-fill" style="width:72%;background:linear-gradient(90deg,#00C853,#2E7D32)"></div></div>
+              <span class="budget-bar-amount">$720</span>
+            </div>
+            <div class="budget-bar-item">
+              <span class="budget-bar-label">🍽️ Food</span>
+              <div class="budget-bar-track"><div class="budget-bar-fill" style="width:40%;background:linear-gradient(90deg,#FFD54F,#FFC107)"></div></div>
+              <span class="budget-bar-amount">$380</span>
+            </div>
+            <div class="budget-bar-item">
+              <span class="budget-bar-label">🎭 Activities</span>
+              <div class="budget-bar-track"><div class="budget-bar-fill" style="width:30%;background:linear-gradient(90deg,#CE93D8,#AB47BC)"></div></div>
+              <span class="budget-bar-amount">$240</span>
+            </div>
+            <div class="budget-bar-item">
+              <span class="budget-bar-label">🚗 Transport</span>
+              <div class="budget-bar-track"><div class="budget-bar-fill" style="width:16%;background:linear-gradient(90deg,#80CBC4,#26A69A)"></div></div>
+              <span class="budget-bar-amount">$160</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expense List -->
+        <div class="expense-list">
+          <div class="expense-list-title">📄 Recent Transactions</div>
+
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(26,115,232,0.1);">✈️</div>
+            <div class="expense-info"><div class="expense-name">Qatar Airways — JFK → CDG</div><div class="expense-date">Jun 15, 2026</div></div>
+            <div class="expense-amount debit">- $445</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(0,200,83,0.1);">🏨</div>
+            <div class="expense-info"><div class="expense-name">Hôtel du Marais — 7 nights</div><div class="expense-date">Jun 15, 2026</div></div>
+            <div class="expense-amount debit">- $720</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(255,193,7,0.1);">🗼</div>
+            <div class="expense-info"><div class="expense-name">Eiffel Tower — Summit Tickets ×2</div><div class="expense-date">Jun 18, 2026</div></div>
+            <div class="expense-amount debit">- $56</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(244,67,54,0.1);">🍽️</div>
+            <div class="expense-info"><div class="expense-name">Le Comptoir Dinner</div><div class="expense-date">Jun 18, 2026</div></div>
+            <div class="expense-amount debit">- $124</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(0,200,83,0.1);">💳</div>
+            <div class="expense-info"><div class="expense-name">Travel Credit Cashback</div><div class="expense-date">Jun 19, 2026</div></div>
+            <div class="expense-amount credit">+ $82</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(26,115,232,0.1);">🚇</div>
+            <div class="expense-info"><div class="expense-name">Paris Metro Weekly Pass ×2</div><div class="expense-date">Jun 20, 2026</div></div>
+            <div class="expense-amount debit">- $48</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(171,71,188,0.1);">🛍️</div>
+            <div class="expense-info"><div class="expense-name">Shopping — Champs-Élysées</div><div class="expense-date">Jun 21, 2026</div></div>
+            <div class="expense-amount debit">- $320</div>
+          </div>
+          <div class="expense-item">
+            <div class="expense-icon" style="background:rgba(255,193,7,0.1);">⛵</div>
+            <div class="expense-info"><div class="expense-name">Seine River Cruise ×2</div><div class="expense-date">Jun 21, 2026</div></div>
+            <div class="expense-amount debit">- $58</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Budget Ring Summary -->
+        <div style="background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius-xl);padding:24px;margin-bottom:20px;text-align:center;box-shadow:var(--shadow-sm);">
+          <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--grey-800);margin-bottom:20px;text-align:left;">📊 Spending by Category</div>
+          <!-- SVG Donut -->
+          <svg viewBox="0 0 200 200" width="180" style="margin:0 auto 16px;">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#E2E8F0" stroke-width="24"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#1A73E8" stroke-width="24" stroke-dasharray="176 263" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#00C853" stroke-width="24" stroke-dasharray="141 298" stroke-dashoffset="-176" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#FFD54F" stroke-width="24" stroke-dasharray="78 361" stroke-dashoffset="-317" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#AB47BC" stroke-width="24" stroke-dasharray="50 389" stroke-dashoffset="-395" transform="rotate(-90 100 100)"/>
+            <text x="100" y="95" text-anchor="middle" font-size="20" font-weight="800" fill="#1E293B" font-family="Outfit,sans-serif">72%</text>
+            <text x="100" y="112" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">SPENT</text>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:8px;text-align:left;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><div style="width:12px;height:12px;background:#1A73E8;border-radius:3px;flex-shrink:0"></div><span style="flex:1;color:var(--grey-600)">Flights</span><span style="font-weight:700">$840</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><div style="width:12px;height:12px;background:#00C853;border-radius:3px;flex-shrink:0"></div><span style="flex:1;color:var(--grey-600)">Hotels</span><span style="font-weight:700">$720</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><div style="width:12px;height:12px;background:#FFD54F;border-radius:3px;flex-shrink:0"></div><span style="flex:1;color:var(--grey-600)">Food & Dining</span><span style="font-weight:700">$380</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><div style="width:12px;height:12px;background:#AB47BC;border-radius:3px;flex-shrink:0"></div><span style="flex:1;color:var(--grey-600)">Activities</span><span style="font-weight:700">$240</span></div>
+          </div>
+        </div>
+
+        <!-- Budget Tips -->
+        <div style="background:linear-gradient(135deg,rgba(0,200,83,0.08),rgba(26,115,232,0.06));border:1px solid rgba(0,200,83,0.2);border-radius:var(--radius-xl);padding:20px;">
+          <div style="font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--grey-800);margin-bottom:12px;">💡 ZARA's Budget Tips</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:8px;font-size:0.8rem;color:var(--grey-600)"><span>💚</span><span>Use Paris Metro instead of taxis — saves ~$40/day</span></div>
+            <div style="display:flex;gap:8px;font-size:0.8rem;color:var(--grey-600)"><span>💚</span><span>Museum Pass (€52) covers 50+ museums — you're visiting 8!</span></div>
+            <div style="display:flex;gap:8px;font-size:0.8rem;color:var(--grey-600)"><span>💚</span><span>Lunch set menus (€12–18) at Michelin restaurants vs. €60 dinner</span></div>
+            <div style="display:flex;gap:8px;font-size:0.8rem;color:var(--grey-600)"><span>⚠️</span><span>Current spend pace → $84/day · Budget allows $120/day</span></div>
+          </div>
+        </div>
+
+        <!-- Add Expense Form -->
+        <div class="add-expense-card" style="margin-top:20px;">
+          <div class="add-expense-title">➕ Log Expense</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <input style="padding:10px 14px;border:1.5px solid var(--grey-200);border-radius:var(--radius-sm);font-size:0.88rem;" placeholder="Expense description" id="exp-desc" />
+            <input type="number" style="padding:10px 14px;border:1.5px solid var(--grey-200);border-radius:var(--radius-sm);font-size:0.88rem;" placeholder="Amount ($)" id="exp-amount" />
+            <select style="padding:10px 14px;border:1.5px solid var(--grey-200);border-radius:var(--radius-sm);font-size:0.88rem;background:var(--off-white);" id="exp-cat">
+              <option>✈️ Flights</option>
+              <option>🏨 Hotels</option>
+              <option>🍽️ Food</option>
+              <option>🎭 Activities</option>
+              <option>🚗 Transport</option>
+              <option>🛍️ Shopping</option>
+              <option>🏥 Medical</option>
+              <option>📱 Other</option>
+            </select>
+            <button class="btn-generate" onclick="logExpense()" style="padding:12px;">💾 Log Expense</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FLOATING ELEMENTS
+     ============================================================ -->
+
+<!-- FAB AI Button -->
+<button class="fab-ai" id="fab-ai" title="Open AI Assistant">🤖</button>
+
+<!-- Floating Chat Panel -->
+<div class="floating-chat" id="floating-chat">
+  <div class="chat-header" style="border-radius:var(--radius-xl) var(--radius-xl) 0 0;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="chat-header-avatar" style="width:36px;height:36px;font-size:1rem;">🤖</div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:white;">ARIA – AI Concierge</div>
+        <div style="font-size:0.68rem;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:4px;"><div class="status-dot"></div>Online</div>
+      </div>
+    </div>
+    <button id="floating-chat-close" style="background:rgba(255,255,255,0.1);border:none;color:rgba(255,255,255,0.7);font-size:1rem;cursor:pointer;padding:4px 8px;border-radius:6px;">✕</button>
+  </div>
+  <div class="chat-messages" id="floating-chat-messages" style="max-height:280px;">
+    <div class="msg ai">
+      <div class="msg-avatar">🤖</div>
+      <div>
+        <div class="msg-bubble">✈️ Hi! Ask me anything about your travel plans!</div>
+        <div class="msg-time">Now</div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="floating-chat-input" placeholder="Ask ARIA anything..." />
+    <button class="btn-send" id="btn-floating-send">➤</button>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-title">Details</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     INLINE SCRIPTS
+     ============================================================ -->
+<script>
+// Currency conversion rates (mock)
+const rates = {
+  USD: { EUR: 0.925, JPY: 157.2, THB: 36.8, USD: 1 },
+  GBP: { EUR: 1.18, JPY: 200.5, THB: 46.9, USD: 1.27 },
+  INR: { EUR: 0.011, JPY: 1.88, THB: 0.44, USD: 0.012 },
+  AED: { EUR: 0.25, JPY: 42.8, THB: 10.0, USD: 0.27 }
+};
+
+function convertCurrency() {
+  const amount = parseFloat(document.getElementById('curr-amount')?.value || 100);
+  const from = document.getElementById('curr-from')?.value || 'USD';
+  const to = document.getElementById('curr-to')?.value || 'EUR';
+  const rate = rates[from]?.[to] || 1;
+  const result = (amount * rate).toFixed(2);
+  const symbols = { EUR: '€', JPY: '¥', THB: '฿', USD: '$' };
+  const el = document.getElementById('curr-result');
+  if (el) el.textContent = `${symbols[to] || ''}${result}`;
+}
+
+// Packing list toggle
+let packed = 5, total = 12;
+function togglePacking(el) {
+  const isChecked = el.classList.toggle('checked');
+  const check = el.querySelector('.packing-check');
+  if (isChecked) {
+    check.classList.add('checked');
+    check.textContent = '✓';
+    packed++;
+  } else {
+    check.classList.remove('checked');
+    check.textContent = '';
+    packed--;
+  }
+  const prog = document.getElementById('packing-progress');
+  if (prog) prog.textContent = `${packed}/${total} packed`;
+}
+
+// Log expense
+function logExpense() {
+  const desc = document.getElementById('exp-desc')?.value.trim();
+  const amount = parseFloat(document.getElementById('exp-amount')?.value);
+  const category = document.getElementById('exp-cat')?.value || '📱 Other';
+  if (!desc || isNaN(amount) || amount <= 0) {
+    App.showToast('Please fill in a valid description and positive amount', 'warning');
+    return;
+  }
+  App.addExpense(desc, amount, category);
+  document.getElementById('exp-desc').value = '';
+  document.getElementById('exp-amount').value = '';
+}
+</script>
+
+<!-- Scripts -->
+<script src="js/app.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/concierge.js"></script>
+
+</body>
+</html>
